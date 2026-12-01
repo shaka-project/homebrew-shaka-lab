@@ -26,7 +26,7 @@ cask "shaka-lab-node" do
   # this way.  Instead, our tap repo includes the sources.  To satisfy
   # Homebrew, give a URL that never changes and returns no data.
   url "http://www.gstatic.com/generate_204"
-  version "20261124.173120"
+  version "20261201.025352"
   sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
   # Casks can't have optional dependencies, so note to the user that Tizen can
@@ -70,7 +70,14 @@ cask "shaka-lab-node" do
   end
 
   # Upgrades uninstall the old version first, so a plain uninstall keeps NVM
-  # and Node.js in /opt/shaka-lab-node/nvm, for the new version to use, and
-  # only "brew uninstall --zap" removes them.
-  zap delete: "/opt/shaka-lab-node"
+  # and Node.js, the working directory, and the logs, for the new version to
+  # use, and only "brew uninstall --zap" removes them.  It also keeps the login
+  # item, which install.sh adds back without duplicating it.  Homebrew removes
+  # login items as the user running it, who is the user install.sh added it
+  # for.
+  zap login_item: "shaka-lab-node",
+      delete:     [
+        "/opt/shaka-lab-node",
+        "/var/log/shaka-lab-node",
+      ]
 end
