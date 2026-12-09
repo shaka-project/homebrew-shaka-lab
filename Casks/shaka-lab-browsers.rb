@@ -26,7 +26,7 @@ cask "shaka-lab-browsers" do
   # this way.  Instead, our tap repo includes the sources.  To satisfy
   # Homebrew, give a URL that never changes and returns no data.
   url "http://www.gstatic.com/generate_204"
-  version "20261208.182508"
+  version "20261209.051920"
   sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
   # We don't install anything.  We only depend on other casks.
@@ -54,4 +54,5 @@ cask "shaka-lab-browsers" do
   depends_on cask: "firefox"
   depends_on cask: "google-chrome"
   depends_on cask: "microsoft-edge"
+  depends_on cask: "opera"
 end

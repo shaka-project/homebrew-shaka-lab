@@ -32,7 +32,7 @@ cask "shaka-lab-recommended-settings" do
 
   # This is the version of shaka-lab-recommended-settings itself, not the
   # kcpassword source above.
-  version "20261208.182508"
+  version "20261209.051920"
 
   binary "kcpassword-1.1.0/kcpassword"
 
